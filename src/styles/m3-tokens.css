@@ -1,0 +1,148 @@
+/* ============================================================================
+ * AsadDevLabs IRM — Official Google Material Design 3 Tonal Token System
+ * Brand Identity: Swiss-Bauhaus Obsidian (#0E0E0E) & Sandstone (#DE9763)
+ * Headings Font: Outfit Bold/ExtraBold strictly for headings only
+ * Body Font: Roboto · Code/Telemetry Font: JetBrains Mono
+ * ============================================================================ */
+
+:root,
+[data-theme='dark'] {
+  color-scheme: dark;
+
+  /* Official Material 3 Color Roles — Dark Obsidian & Sandstone */
+  --md-sys-color-background: #0e0e0e;
+  --md-sys-color-on-background: #fffbf0;
+  --md-sys-color-surface: #141413;
+  --md-sys-color-surface-dim: #0e0e0e;
+  --md-sys-color-surface-bright: #2c2b27;
+  --md-sys-color-surface-container-lowest: #111110;
+  --md-sys-color-surface-container-low: #161614;
+  --md-sys-color-surface-container: #1b1a18;
+  --md-sys-color-surface-container-high: #23221f;
+  --md-sys-color-surface-container-highest: #2e2c28;
+
+  --md-sys-color-primary: #de9763;
+  --md-sys-color-on-primary: #1a0f07;
+  --md-sys-color-primary-container: #7e4d2d;
+  --md-sys-color-on-primary-container: #fffbf0;
+
+  --md-sys-color-secondary: #d06328;
+  --md-sys-color-on-secondary: #fffbf0;
+  --md-sys-color-secondary-container: #3c2214;
+  --md-sys-color-on-secondary-container: #f5cdb1;
+
+  --md-sys-color-tertiary: #c9b59c;
+  --md-sys-color-on-tertiary: #1f1912;
+  --md-sys-color-tertiary-container: #332c23;
+  --md-sys-color-on-tertiary-container: #f1e6d8;
+
+  --md-sys-color-on-surface: #fffbf0;
+  --md-sys-color-on-surface-variant: #c4b9a9;
+  --md-sys-color-on-surface-muted: #8a8072;
+
+  --md-sys-color-outline: #4a453e;
+  --md-sys-color-outline-variant: #2c2a26;
+  --md-sys-color-scrim: rgba(6, 6, 5, 0.72);
+
+  /* Calm M3 Semantic Tones */
+  --md-ext-success: #86d49b;
+  --md-ext-success-container: #172d1e;
+  --md-ext-warning: #ebb96b;
+  --md-ext-warning-container: #332613;
+  --md-ext-info: #8bbce8;
+  --md-ext-info-container: #172736;
+  --md-ext-error: #f29b9b;
+  --md-ext-error-container: #3a1d1d;
+
+  /* Official @material/web v2.5 Component Token Bindings */
+  --md-ref-typeface-brand: var(--font-heading);
+  --md-ref-typeface-plain: var(--font-body);
+  --md-filled-button-container-color: var(--md-sys-color-primary);
+  --md-filled-button-label-text-color: var(--md-sys-color-on-primary);
+  --md-filled-button-container-shape: 9999px;
+  --md-filled-tonal-button-container-color: var(--md-sys-color-surface-container-high);
+  --md-filled-tonal-button-label-text-color: var(--md-sys-color-on-surface);
+  --md-filled-tonal-button-container-shape: 9999px;
+  --md-outlined-button-outline-color: var(--md-sys-color-outline);
+  --md-outlined-button-label-text-color: var(--md-sys-color-primary);
+  --md-outlined-button-container-shape: 9999px;
+  --md-switch-selected-track-color: var(--md-sys-color-primary-container);
+  --md-switch-selected-handle-color: var(--md-sys-color-primary);
+  --md-switch-unselected-track-color: var(--md-sys-color-surface-container-highest);
+  --md-switch-unselected-outline-color: var(--md-sys-color-outline);
+  --md-linear-progress-active-indicator-color: var(--md-sys-color-primary);
+  --md-linear-progress-track-color: var(--md-sys-color-surface-container-highest);
+  --md-linear-progress-track-shape: 9999px;
+
+  /* M3 Shape Scale */
+  --md-sys-shape-corner-xs: 6px;
+  --md-sys-shape-corner-sm: 10px;
+  --md-sys-shape-corner-md: 14px;
+  --md-sys-shape-corner-lg: 20px;
+  --md-sys-shape-corner-xl: 26px;
+  --md-sys-shape-corner-full: 9999px;
+
+  /* M3 Motion */
+  --md-sys-motion-standard: cubic-bezier(0.2, 0, 0, 1);
+  --md-sys-motion-emphasized: cubic-bezier(0.05, 0.7, 0.1, 1);
+  --md-sys-elevation-1: 0 1px 3px rgba(0, 0, 0, 0.35);
+  --md-sys-elevation-2: 0 6px 20px rgba(0, 0, 0, 0.42);
+  --md-sys-elevation-3: 0 16px 40px rgba(0, 0, 0, 0.56);
+
+  /* Font Stacks */
+  --font-heading: var(--font-outfit), 'Outfit', system-ui, sans-serif;
+  --font-body: var(--font-roboto), 'Roboto', system-ui, -apple-system, sans-serif;
+  --font-mono: var(--font-jetbrains-mono), 'JetBrains Mono', ui-monospace, monospace;
+}
+
+[data-theme='light'] {
+  color-scheme: light;
+
+  /* Official Material 3 Color Roles — Warm Alabaster & Espresso Umber */
+  --md-sys-color-background: #f7f3ea;
+  --md-sys-color-on-background: #141413;
+  --md-sys-color-surface: #fbf8f1;
+  --md-sys-color-surface-dim: #eae3d5;
+  --md-sys-color-surface-bright: #ffffff;
+  --md-sys-color-surface-container-lowest: #ffffff;
+  --md-sys-color-surface-container-low: #f4efe4;
+  --md-sys-color-surface-container: #eee7d9;
+  --md-sys-color-surface-container-high: #e6decd;
+  --md-sys-color-surface-container-highest: #ddd3be;
+
+  --md-sys-color-primary: #7e4d2d;
+  --md-sys-color-on-primary: #fffbf0;
+  --md-sys-color-primary-container: #f0d9c4;
+  --md-sys-color-on-primary-container: #2b1609;
+
+  --md-sys-color-secondary: #b8531e;
+  --md-sys-color-on-secondary: #fffbf0;
+  --md-sys-color-secondary-container: #f8dfd0;
+  --md-sys-color-on-secondary-container: #3d1806;
+
+  --md-sys-color-tertiary: #665b4c;
+  --md-sys-color-on-tertiary: #fffbf0;
+  --md-sys-color-tertiary-container: #e8dfd2;
+  --md-sys-color-on-tertiary-container: #231d15;
+
+  --md-sys-color-on-surface: #141413;
+  --md-sys-color-on-surface-variant: #4f483e;
+  --md-sys-color-on-surface-muted: #787063;
+
+  --md-sys-color-outline: #8f8577;
+  --md-sys-color-outline-variant: #d8cfc0;
+  --md-sys-color-scrim: rgba(20, 18, 15, 0.45);
+
+  --md-ext-success: #1f6b3a;
+  --md-ext-success-container: #dcf2e3;
+  --md-ext-warning: #8f5a0a;
+  --md-ext-warning-container: #faebd2;
+  --md-ext-info: #1c5b8c;
+  --md-ext-info-container: #dcebf8;
+  --md-ext-error: #a62b2b;
+  --md-ext-error-container: #fae0e0;
+
+  --md-sys-elevation-1: 0 1px 3px rgba(20, 18, 15, 0.08);
+  --md-sys-elevation-2: 0 6px 20px rgba(20, 18, 15, 0.11);
+  --md-sys-elevation-3: 0 16px 40px rgba(20, 18, 15, 0.16);
+}

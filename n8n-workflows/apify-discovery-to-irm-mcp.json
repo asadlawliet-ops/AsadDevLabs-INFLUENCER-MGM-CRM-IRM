@@ -1,0 +1,55 @@
+{
+  "name": "AsadDevLabs IRM — Scheduled Creator Discovery to MCP Upsert",
+  "nodes": [
+    {
+      "id": "schedule-trigger",
+      "name": "Daily Creator Discovery",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [220, 300],
+      "parameters": {
+        "rule": { "interval": [{ "field": "hours", "hoursInterval": 24 }] }
+      }
+    },
+    {
+      "id": "deterministic-filter",
+      "name": "Filter Verified Email & Follower Floor",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [470, 300],
+      "parameters": {
+        "jsCode": "const sample = [{ name: 'Nora Vance', username: 'noravance.glow', email: 'nora@vancecreators.example.com', igFollowers: 94000, storeId: 'store-velour' }];\nreturn sample.filter((c) => c.igFollowers >= 50000 && c.email.includes('@')).map((c) => ({ json: c }));"
+      }
+    },
+    {
+      "id": "call-irm-mcp",
+      "name": "Query & Sync IRM via Streamable HTTP MCP",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [740, 300],
+      "parameters": {
+        "method": "POST",
+        "url": "https://your-irm-app.vercel.app/api/mcp",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            { "name": "Authorization", "value": "Bearer {{$env.IRM_MCP_BEARER_TOKEN}}" },
+            { "name": "Content-Type", "value": "application/json" }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ jsonrpc: '2.0', id: 'n8n-discovery', method: 'tools/call', params: { name: 'search_influencers', arguments: { storeId: $json.storeId } } }) }}"
+      }
+    }
+  ],
+  "connections": {
+    "Daily Creator Discovery": {
+      "main": [[{ "node": "Filter Verified Email & Follower Floor", "type": "main", "index": 0 }]]
+    },
+    "Filter Verified Email & Follower Floor": {
+      "main": [[{ "node": "Query & Sync IRM via Streamable HTTP MCP", "type": "main", "index": 0 }]]
+    }
+  },
+  "settings": { "executionOrder": "v1" }
+}

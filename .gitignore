@@ -1,0 +1,21 @@
+# Dependencies
+node_modules/
+.pnp/
+
+# Next.js & Vercel
+.next/
+out/
+.vercel/
+_api_backup/
+
+# Environment variables (NEVER commit secrets)
+.env
+.env.local
+.env.*.local
+
+# Logs & OS files
+npm-debug.log*
+.DS_Store
+Thumbs.db
+*.pem
+*.key

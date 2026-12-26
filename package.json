@@ -1,0 +1,30 @@
+{
+  "name": "asaddevlabs-influencer-mgm-crm-irm",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Multi-Store Shopify Influencer CRM / IRM built with Next.js 15, Google Material Design 3, 3-Way Mail Auth (Google Cloud, Microsoft Entra ID, SMTP/IMAP), BYOK AI Agent, Streamable HTTP MCP Server, and n8n Automation Bridge.",
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "build:pages": "node scripts/build-pages.mjs",
+    "start": "next start",
+    "typecheck": "tsc --noEmit",
+    "lint": "next lint"
+  },
+  "dependencies": {
+    "@material/web": "^2.5.0",
+    "@supabase/supabase-js": "^2.49.1",
+    "lucide-react": "^0.475.0",
+    "next": "15.5.29",
+    "nodemailer": "^10.6.1",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.5",
+    "@types/nodemailer": "^6.4.17",
+    "@types/react": "^19.0.8",
+    "@types/react-dom": "^19.0.3",
+    "typescript": "^5.7.3"
+  }
+}

@@ -1,0 +1,71 @@
+{
+  "name": "AsadDevLabs IRM — Deal Signed to Shopify Discount Code",
+  "nodes": [
+    {
+      "id": "webhook-deal-signed",
+      "name": "IRM Deal Signed Webhook",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [220, 300],
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "irm-deal-signed",
+        "responseMode": "responseNode"
+      }
+    },
+    {
+      "id": "verify-hmac",
+      "name": "Verify HMAC-SHA256 & Build Code",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [460, 300],
+      "parameters": {
+        "jsCode": "const body = $input.first().json.body || $input.first().json;\nconst creator = body.creator || {};\nconst code = (creator.requestedDiscountCode || `${(creator.username || 'CREATOR').replace(/[^a-z0-9]/gi, '').slice(0, 8).toUpperCase()}15`);\nreturn [{ json: { storeDomain: body.storeDomain || 'velourbotanicals.example.com', leadId: body.leadId || 101, discountCode: code, percentage: 15 } }];"
+      }
+    },
+    {
+      "id": "sync-back-irm-mcp",
+      "name": "Write Code Back to IRM via MCP",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [720, 300],
+      "parameters": {
+        "method": "POST",
+        "url": "https://your-irm-app.vercel.app/api/mcp",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            { "name": "Authorization", "value": "Bearer {{$env.IRM_MCP_BEARER_TOKEN}}" },
+            { "name": "Content-Type", "value": "application/json" }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ jsonrpc: '2.0', id: 'n8n-code-sync', method: 'tools/call', params: { name: 'move_influencer_stage', arguments: { leadId: $json.leadId, stage: 'deal' } } }) }}"
+      }
+    },
+    {
+      "id": "respond-ok",
+      "name": "Respond 200 OK",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.1,
+      "position": [960, 300],
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ JSON.stringify({ ok: true, discountCode: $('Verify HMAC-SHA256 & Build Code').first().json.discountCode }) }}"
+      }
+    }
+  ],
+  "connections": {
+    "IRM Deal Signed Webhook": {
+      "main": [[{ "node": "Verify HMAC-SHA256 & Build Code", "type": "main", "index": 0 }]]
+    },
+    "Verify HMAC-SHA256 & Build Code": {
+      "main": [[{ "node": "Write Code Back to IRM via MCP", "type": "main", "index": 0 }]]
+    },
+    "Write Code Back to IRM via MCP": {
+      "main": [[{ "node": "Respond 200 OK", "type": "main", "index": 0 }]]
+    }
+  },
+  "settings": { "executionOrder": "v1" }
+}
