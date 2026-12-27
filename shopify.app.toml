@@ -1,12 +1,11 @@
 # Learn more about configuring your app at https://shopify.dev/docs/apps/tools/cli/configuration
 
 name = "AsadDevLabs Influencer CRM"
-application_url = "https://asaddevlabs-influencer-mgm-crm-irm.vercel.app"
+application_url = "https://asaddevlabs-influencer-crm.vercel.app"
 embedded = false
 client_id = "43c1605f7547e0f2d2e40c47ced4a39d"
 
 [build]
-include_config_on_deploy = true
 automatically_update_urls_on_dev = true
 
 [webhooks]
@@ -15,7 +14,6 @@ api_version = "2027-01"
   [[webhooks.subscriptions]]
   uri = "/api/shopify/webhooks/compliance"
   compliance_topics = [ "customers/data_request", "customers/redact", "shop/redact" ]
-  topics = [ "orders/paid" ]
 
 [access_scopes]
 # Learn more at https://shopify.dev/docs/apps/tools/cli/configuration#access_scopes
@@ -23,6 +21,6 @@ scopes = "read_orders,write_discounts,read_products,read_customers"
 
 [auth]
 redirect_urls = [
-  "https://asaddevlabs-influencer-mgm-crm-irm.vercel.app/api/shopify/callback",
+  "https://asaddevlabs-influencer-crm.vercel.app/api/shopify/callback",
   "http://localhost:3000/api/shopify/callback"
 ]
