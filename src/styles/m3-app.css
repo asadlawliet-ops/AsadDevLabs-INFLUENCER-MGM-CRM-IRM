@@ -156,12 +156,26 @@ textarea {
   display: none;
 }
 
+.irm-shell.collapsed .irm-brand {
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 4px 0 10px;
+}
+
+.irm-shell.collapsed .m3-fab {
+  width: 44px;
+  padding: 0;
+  margin: 0 auto;
+}
+
 .irm-shell.collapsed .irm-nav-item {
   justify-content: center;
   padding: 11px;
 }
 
-/* M3 Extended FAB in Sidebar */
+/* M3 Extended FAB in Sidebar (White in Dark Theme, Dark in Light Theme) */
 .m3-fab {
   display: inline-flex;
   align-items: center;
@@ -173,19 +187,19 @@ textarea {
   padding: 0 18px;
   border: none;
   border-radius: var(--md-sys-shape-corner-md);
-  background: var(--md-sys-color-primary);
-  color: var(--md-sys-color-on-primary);
+  background: var(--md-sys-color-on-surface);
+  color: var(--md-sys-color-background);
   font-weight: 600;
   font-size: 13.5px;
   cursor: pointer;
   box-shadow: var(--md-sys-elevation-1);
   transition: transform 140ms var(--md-sys-motion-standard),
-    filter 140ms var(--md-sys-motion-standard),
+    opacity 140ms var(--md-sys-motion-standard),
     box-shadow 140ms var(--md-sys-motion-standard);
 }
 
 .m3-fab:hover {
-  filter: brightness(1.06);
+  opacity: 0.92;
   box-shadow: var(--md-sys-elevation-2);
 }
 
@@ -402,6 +416,18 @@ textarea {
 .m3-btn.filled:hover:not(:disabled) {
   filter: brightness(1.07);
   background: var(--md-sys-color-primary);
+}
+
+.m3-btn.contrast {
+  background: var(--md-sys-color-on-surface);
+  color: var(--md-sys-color-background);
+  border-color: transparent;
+  font-weight: 600;
+}
+
+.m3-btn.contrast:hover:not(:disabled) {
+  opacity: 0.92;
+  background: var(--md-sys-color-on-surface);
 }
 
 .m3-btn.tonal {

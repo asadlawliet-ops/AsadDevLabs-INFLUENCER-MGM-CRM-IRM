@@ -124,7 +124,7 @@ export function DashboardView({
           </button>
           <button
             type="button"
-            className="m3-btn filled"
+            className="m3-btn contrast"
             onClick={() => onLaunch('outreach')}
           >
             <Rocket size={15} /> Launch Outreach Wave
