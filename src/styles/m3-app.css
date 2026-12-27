@@ -175,7 +175,7 @@ textarea {
   padding: 11px;
 }
 
-/* M3 Extended FAB in Sidebar (White in Dark Theme, Dark in Light Theme) */
+/* M3 Extended FAB in Sidebar (Cream White in Dark Theme, Espresso Brown #7E4D2D in Light Theme) */
 .m3-fab {
   display: inline-flex;
   align-items: center;
@@ -196,6 +196,11 @@ textarea {
   transition: transform 140ms var(--md-sys-motion-standard),
     opacity 140ms var(--md-sys-motion-standard),
     box-shadow 140ms var(--md-sys-motion-standard);
+}
+
+[data-theme='light'] .m3-fab {
+  background: var(--md-sys-color-primary);
+  color: var(--md-sys-color-on-primary);
 }
 
 .m3-fab:hover {
@@ -428,6 +433,17 @@ textarea {
 .m3-btn.contrast:hover:not(:disabled) {
   opacity: 0.92;
   background: var(--md-sys-color-on-surface);
+}
+
+[data-theme='light'] .m3-btn.contrast {
+  background: var(--md-sys-color-primary);
+  color: var(--md-sys-color-on-primary);
+}
+
+[data-theme='light'] .m3-btn.contrast:hover:not(:disabled) {
+  filter: brightness(1.08);
+  opacity: 1;
+  background: var(--md-sys-color-primary);
 }
 
 .m3-btn.tonal {
